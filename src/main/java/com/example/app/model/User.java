@@ -25,9 +25,4 @@ public record User(
         String street,
         String postalCode,
         @FK City city
-) implements Entity<Integer> {
-
-    public User(String email, @Nullable LocalDate birthDate, String street, String postalCode, City city) {
-        this(0, email, birthDate, street, postalCode, city);
-    }
-}
+) implements Entity<Integer> {}

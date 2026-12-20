@@ -7,7 +7,9 @@ import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import com.example.app.model.City;
+import com.example.app.model.City_;
 import com.example.app.model.User;
+import com.example.app.model.User_;
 import com.example.app.repository.CityRepository;
 import com.example.app.repository.UserRepository;
 import st.orm.template.ORMTemplate;
@@ -39,10 +41,15 @@ class UserRepositoryTest {
     void aUserIsWrittenAndReadBack(ORMTemplate orm) {
         UserRepository users = orm.repository(UserRepository.class);
         CityRepository cities = orm.repository(CityRepository.class);
-        City utrecht = cities.insertAndFetch(new City("Utrecht"));
+        City utrecht = cities.insertAndFetch(City_.builder().name("Utrecht").build());
 
-        User inserted = users.insertAndFetch(
-                new User("grace@example.com", LocalDate.of(1906, 12, 9), "Oudegracht 3", "3511 AA", utrecht));
+        User inserted = users.insertAndFetch(User_.builder()
+                .email("grace@example.com")
+                .birthDate(LocalDate.of(1906, 12, 9))
+                .street("Oudegracht 3")
+                .postalCode("3511 AA")
+                .city(utrecht)
+                .build());
 
         assertTrue(inserted.id() > 0);
         assertEquals(inserted, users.getById(inserted.id()));
