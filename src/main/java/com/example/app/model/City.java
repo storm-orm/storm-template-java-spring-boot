@@ -12,9 +12,4 @@ import st.orm.PK;
 public record City(
         @PK Integer id,
         String name
-) implements Entity<Integer> {
-
-    public City(String name) {
-        this(0, name);
-    }
-}
+) implements Entity<Integer> {}
